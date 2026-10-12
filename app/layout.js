@@ -1,8 +1,9 @@
 import "./globals.css";
+import Link from "next/link";
 
 export const metadata = {
-  title: "Sumangala Portfolio",
-  description: "Student Portfolio",
+  title: "Radhika Portfolio",
+  description: "Radhika's personal portfolio website",
 };
 
 export default function RootLayout({ children }) {
@@ -10,16 +11,28 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <nav>
-          <h2>Sumangala</h2>
+          <Link href="/" className="logo">
+            Radhika
+          </Link>
 
-          <div>
-            <a href="/">Home</a>
-            <a href="/student-details">Student Details</a>
-            <a href="/contact">Contact</a>
+          <div className="nav-links">
+            <Link href="/">Home</Link>
+
+            <Link href="/student-details">
+              Student Details
+            </Link>
+
+            <Link href="/contact">
+              Contact
+            </Link>
           </div>
         </nav>
 
         {children}
+
+        <footer>
+          <p>© 2026 Radhika | My Portfolio</p>
+        </footer>
       </body>
     </html>
   );
