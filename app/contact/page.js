@@ -3,52 +3,59 @@
 import { useState } from "react";
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [message, setMessage] = useState("");
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    setSubmitted(true);
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    setMessage("Your form has been submitted successfully!");
+    e.target.reset();
   }
 
   return (
-    <main>
-      <h1>Contact Me</h1>
+    <main className="container">
+      <h1 className="page-title">Contact Me</h1>
 
-      <p>
-        If you would like to get in touch with me, please fill out the form
-        below.
-      </p>
+      <div className="card">
+        <form onSubmit={handleSubmit}>
+          <label>Name</label>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            required
+          />
 
-      <form onSubmit={handleSubmit} className="contact-form">
-        <label>Name</label>
-        <input
-          type="text"
-          placeholder="Enter your name"
-          required
-        />
+          <label>Email</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            required
+          />
 
-        <label>Email</label>
-        <input
-          type="email"
-          placeholder="Enter your email"
-          required
-        />
+          <label>Subject</label>
+          <input
+            type="text"
+            placeholder="Enter subject"
+            required
+          />
 
-        <label>Message</label>
-        <textarea
-          rows="6"
-          placeholder="Enter your message"
-          required
-        ></textarea>
+          <label>Message</label>
+          <textarea
+            placeholder="Enter your message"
+            required
+          />
 
-        <button type="submit">Submit</button>
-      </form>
+          <button className="btn" type="submit">
+            Submit
+          </button>
 
-      {submitted && (
-        <p className="success">
-          Thank you! Your message has been submitted successfully.
-        </p>
-      )}
+          <p>{message}</p>
+        </form>
+
+        <p>Email: your-email@gmail.com</p>
+        <p>LinkedIn: Add your profile link</p>
+        <p>GitHub: Add your profile link</p>
+      </div>
     </main>
   );
 }
